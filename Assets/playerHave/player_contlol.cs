@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class player_contlol : MonoBehaviour
@@ -6,43 +7,30 @@ public class player_contlol : MonoBehaviour
     [SerializeField]
     float spid=5f;
     [SerializeField]
-    float xlimit = 8f;
+    float xlimit = 12f;
     [SerializeField]
-    float ylimit = 7.5f;
+    float ylimit = 7f;
+    
 
-    Vector2 mousePos;
-    Vector3 mouseWorldPos;
+   
     public bool isPlayerOn=true;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+   
+   
 
     // Update is called once per frame
     void Update()
     {
+        Vector3 pos;
+        pos = Input.mousePosition;
+        pos = Camera.main.ScreenToWorldPoint(new Vector3(pos.x,pos.y,10f));
 
-        mousePos = Mouse.current.position.ReadValue();
-        mouseWorldPos = Camera.main.ScreenToWorldPoint(mousePos);
-        if (Mouse.current==null)return;
-
-
-        if (isPlayerOn==true)
-        {
-            Debug.Log(transform.position);
-            transform.position = Vector2.MoveTowards(transform.position, mouseWorldPos, spid * Time.deltaTime);
-
-            Vector2 pozi = transform.position;
-            pozi.x = Mathf.Clamp(pozi.x, -xlimit, xlimit);
-            pozi.y = Mathf.Clamp(pozi.y, -ylimit, ylimit);
-            transform.position = pozi;
-
-           
-        }
-        
-
-        
+        transform.position = Vector3.MoveTowards(transform.position, pos, spid * Time.deltaTime);
+        //リミットが機能してない
+        Vector3 pozi = transform.position;
+        pozi.x = Mathf.Clamp(pozi.x, -xlimit, xlimit);
+        pozi.y = Mathf.Clamp(pozi.y, -ylimit, ylimit);
+        transform.position = pozi;
+       
     }
 }
